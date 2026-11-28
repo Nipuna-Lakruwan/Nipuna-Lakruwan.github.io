@@ -1,0 +1,943 @@
+[
+ {
+  "id": "lanka-rag",
+  "title": "lanka-rag: which embedding model understands Sinhala?",
+  "group": "Featured",
+  "text": "Sinhala NLP resources are thin, so I measured. A reproducible retrieval benchmark of 7 local Ollama embedding models and 2 BM25 baselines on Sinhala, Tamil and Singlish (900 questions per task, with bootstrap confidence intervals), plus a local RAG assistant over 1,010 pages of Sri Lankan Acts. bge-m3 leads Sinhala at 0.913 nDCG@10, but plain BM25 over character n-grams gets 0.899. Python's \\w regex splits Sinhala words apart, which quietly breaks many BM25 baselines. Singlish is the open problem: the best model reaches only 0.31.",
+  "status": "",
+  "tags": [
+   "Python",
+   "LangChain",
+   "Ollama",
+   "BM25 + RRF",
+   "PyPI",
+   "GitHub Actions"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/lanka-rag"
+   },
+   {
+    "label": "Full results",
+    "href": "https://github.com/Nipuna-Lakruwan/lanka-rag/blob/main/results/results.md"
+   },
+   {
+    "label": "PyPI",
+    "href": "https://pypi.org/project/lanka-rag/"
+   }
+  ],
+  "about": "Which embedding model understands Sinhala? Reproducible Sinhala/Tamil/Singlish retrieval benchmark of Ollama embeddings + a local-first RAG assistant for Sri Lankan documents (LangChain + Ollama).",
+  "extra": "natural language processing, retrieval-augmented generation, RAG, search, embeddings, benchmark",
+  "local": "සිංහල සෙවුම ඇගයීම தமிழ் தேடல்"
+ },
+ {
+  "id": "mac-with-feelings",
+  "title": "Mac With Feelings",
+  "group": "Featured",
+  "text": "A menu-bar app that gives your Mac a mood, a face and a voice. It reads CPU, thermal state, battery, memory, disk and your browser tabs, then a local LLM writes what it says out loud. (\"47 tabs? I'm literally sweating.\") The little laptop on this page is its face. Pure, tested mood engine (33 tests) separate from the hardware sensors. Ollama for lines, a hand-written line book when it's offline, and a cleaner that strips thinking tags and emoji before speech.",
+  "status": "",
+  "tags": [
+   "Swift 6",
+   "SwiftUI",
+   "Ollama",
+   "AVSpeech",
+   "IOKit · Mach"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/mac-with-feelings"
+   },
+   {
+    "label": "Download for macOS",
+    "href": "https://github.com/Nipuna-Lakruwan/mac-with-feelings/releases/latest"
+   }
+  ],
+  "about": "Your Mac has feelings now: a menu-bar app that watches CPU, heat, battery, RAM and your 47 browser tabs, then tells you out loud how it feels, using a local LLM (Ollama).",
+  "extra": "macOS app, local LLM, large language model, text to speech"
+ },
+ {
+  "id": "lanka-news-lens",
+  "title": "Lanka News Lens",
+  "group": "AI for Sri Lanka",
+  "text": "136k Sri Lankan news articles in Sinhala, Tamil and English, clustered into stories across languages, with daily trilingual briefs from a local 4B LLM where every sentence cites its source.",
+  "status": "",
+  "tags": [
+   "bge-m3",
+   "Clustering",
+   "Local LLM",
+   "Static site"
+  ],
+  "links": [
+   {
+    "label": "Live site",
+    "href": "https://nipuna-lakruwan.github.io/lanka-news-lens/"
+   },
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/lanka-news-lens"
+   },
+   {
+    "label": "Model",
+    "href": "https://huggingface.co/nipuna02/lk-news-topic-classifier"
+   }
+  ],
+  "about": "Same story across Sinhala, Tamil and English Sri Lankan news: cross-language clustering, a topic classifier and cited trilingual daily briefs, all on an 8 GB M1",
+  "extra": "natural language processing, multilingual news, clustering, summarization, LLM, Sri Lanka. live demo, a web app you can try right now in the browser",
+  "local": "පුවත් ප්‍රවෘත්ති සිංහල දෙමළ இலங்கை செய்திகள் தமிழ்"
+ },
+ {
+  "id": "lanka-flood-forecast",
+  "title": "Lanka Flood Forecast",
+  "group": "AI for Sri Lanka",
+  "text": "Forecasts river levels at 39 gauging stations 6 to 24 hours ahead from open Irrigation Department data, and warns 3 hours earlier than a trend baseline at the same false-alarm rate. The map refreshes itself every 3 hours.",
+  "status": "",
+  "tags": [
+   "LightGBM",
+   "Time series",
+   "GitHub Actions",
+   "Leaflet"
+  ],
+  "links": [
+   {
+    "label": "Live map",
+    "href": "https://nipuna-lakruwan.github.io/lanka-flood-forecast/"
+   },
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/lanka-flood-forecast"
+   },
+   {
+    "label": "Model",
+    "href": "https://huggingface.co/nipuna02/lanka-flood-forecast"
+   }
+  ],
+  "about": "Forecast Sri Lankan river levels 6-24 h ahead and warn before floods. LightGBM on open Irrigation Department data, live map refreshed every 3 hours.",
+  "extra": "time series forecasting, weather, rainfall, rivers, early warning, Sri Lanka. live demo, a web app you can try right now in the browser",
+  "local": "ගංවතුර ගංගා ජල මට්ටම වැසි வெள்ளம் ஆறு"
+ },
+ {
+  "id": "singlish-sinhala-translit",
+  "title": "Singlish to Sinhala",
+  "group": "AI for Sri Lanka",
+  "text": "A character-level transformer that turns romanized Sinhala (\"mama gedara yanawa\") into Sinhala script: 5.4% character error rate, against 9.0% for a dictionary baseline, on held-out real sentences.",
+  "status": "",
+  "tags": [
+   "PyTorch",
+   "Transformer",
+   "Seq2seq"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/singlish-sinhala-translit"
+   },
+   {
+    "label": "Model",
+    "href": "https://huggingface.co/nipuna02/singlish-sinhala-char-transformer"
+   }
+  ],
+  "about": "Singlish (romanized Sinhala) to Sinhala script: char-level transformer, 5.4% CER vs 9.0% dictionary baseline on held-out real sentences",
+  "extra": "natural language processing, transliteration, sequence to sequence, deep learning, Sri Lanka",
+  "local": "සිංහල සිංග්ලිෂ් අකුරු පරිවර්තනය"
+ },
+ {
+  "id": "tiny-gpt-sinhala",
+  "title": "Tiny GPT for Sinhala",
+  "group": "AI for Sri Lanka",
+  "text": "A 13.9M-parameter GPT written from scratch, with its own BPE tokenizer, trained on Sinhala and English Wikipedia on an 8 GB laptop. Includes a fix for how the standard GPT-2 tokenizer mangles Sinhala.",
+  "status": "",
+  "tags": [
+   "PyTorch",
+   "Transformer",
+   "BPE"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/tiny-gpt-sinhala"
+   }
+  ],
+  "about": "A small GPT written from scratch in PyTorch and trained on Sinhala + English Wikipedia on an 8 GB M1",
+  "extra": "language model, large language model, LLM, deep learning, transformer from scratch, Sri Lanka",
+  "local": "සිංහල භාෂා ආකෘතිය විකිපීඩියා"
+ },
+ {
+  "id": "visual-qr-studio",
+  "title": "Visual QR Studio",
+  "group": "Browser studios",
+  "text": "Blends a picture into a QR code at the module level, then decodes it in the browser to check it still scans before you export.",
+  "status": "",
+  "tags": [
+   "TypeScript",
+   "Canvas",
+   "jsQR"
+  ],
+  "links": [
+   {
+    "label": "Try it",
+    "href": "https://nipuna-lakruwan.github.io/visual-qr-studio/"
+   },
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/visual-qr-studio"
+   }
+  ],
+  "about": "Turn your QR code into scannable art. Advanced client-side halftone QR studio with 3D gallery, subject masking, live webcam scanner, batch CSV ZIP export, and 8x PNG/SVG export.",
+  "extra": "live demo, a web app you can try right now in the browser"
+ },
+ {
+  "id": "stego-vault-studio",
+  "title": "Stego Vault Studio",
+  "group": "Browser studios",
+  "text": "Hides an AES-256-GCM encrypted message or file in a PNG's lowest bits, with a forensic lab that shows exactly which pixels changed.",
+  "status": "",
+  "tags": [
+   "Web Crypto",
+   "LSB",
+   "TypeScript"
+  ],
+  "links": [
+   {
+    "label": "Try it",
+    "href": "https://nipuna-lakruwan.github.io/stego-vault-studio/"
+   },
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/stego-vault-studio"
+   }
+  ],
+  "about": "Browser-based AES-256-GCM encrypted LSB steganography studio with CRC-32 integrity headers, PSNR quality telemetry, 64x diff heatmap, and Bit 0-7 forensic plane inspector.",
+  "extra": "live demo, a web app you can try right now in the browser"
+ },
+ {
+  "id": "city-map-poster-studio",
+  "title": "City Map Poster Studio",
+  "group": "Browser studios",
+  "text": "Street map posters of any city from OpenStreetMap, with your Strava or GPX route drawn on top. PNG or SVG for print.",
+  "status": "",
+  "tags": [
+   "OpenStreetMap",
+   "GPX",
+   "SVG"
+  ],
+  "links": [
+   {
+    "label": "Try it",
+    "href": "https://nipuna-lakruwan.github.io/city-map-poster-studio/"
+   },
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/city-map-poster-studio"
+   }
+  ],
+  "about": "Algorithmic city map wall-art poster studio with live OpenStreetMap Overpass vector fetching, 6 offline city presets, GPX route overlay, 8 Scandinavian themes, and SVG/6x PNG export.",
+  "extra": "live demo, a web app you can try right now in the browser"
+ },
+ {
+  "id": "shader-mesh-studio",
+  "title": "Shader Mesh Studio",
+  "group": "Browser studios",
+  "text": "Animated GLSL mesh gradients shaped by draggable colour points, with a live WCAG contrast check and CSS, Tailwind or React export.",
+  "status": "",
+  "tags": [
+   "WebGL",
+   "GLSL",
+   "WCAG"
+  ],
+  "links": [
+   {
+    "label": "Try it",
+    "href": "https://nipuna-lakruwan.github.io/shader-mesh-studio/"
+   },
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/shader-mesh-studio"
+   }
+  ],
+  "about": "Real-time WebGL GLSL shader mesh gradient and liquid glass studio with draggable control nodes, live WCAG 2.1 contrast checker, and CSS/Tailwind/React/SVG/4K PNG/WebM export.",
+  "extra": "live demo, a web app you can try right now in the browser"
+ },
+ {
+  "id": "riso-dither-lab",
+  "title": "Riso Dither Lab",
+  "group": "Browser studios",
+  "text": "Eight print processes run pixel by pixel on your photo: Risograph duotone, Floyd-Steinberg, Atkinson, Bayer, CMYK halftone and Braille art.",
+  "status": "",
+  "tags": [
+   "ImageData",
+   "Dithering",
+   "TypeScript"
+  ],
+  "links": [
+   {
+    "label": "Try it",
+    "href": "https://nipuna-lakruwan.github.io/riso-dither-lab/"
+   },
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/riso-dither-lab"
+   }
+  ],
+  "about": "Client-side Risograph duotone/3-ink CMY, Floyd-Steinberg, Atkinson, Bayer 8x8, CMYK halftone, and ASCII/Braille photo lab with batch ZIP export.",
+  "extra": "live demo, a web app you can try right now in the browser"
+ },
+ {
+  "id": "soundwave-art-studio",
+  "title": "Soundwave Art Studio",
+  "group": "Browser studios",
+  "text": "Turns a song or a voice note into a printable waveform poster, with a scannable QR code that links to the track.",
+  "status": "",
+  "tags": [
+   "Web Audio",
+   "Canvas",
+   "SVG"
+  ],
+  "links": [
+   {
+    "label": "Try it",
+    "href": "https://nipuna-lakruwan.github.io/soundwave-art-studio/"
+   },
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/soundwave-art-studio"
+   }
+  ],
+  "about": "Visual audio and podcast waveform art generator with Web Audio file/mic/synth input, 5 printable engines, scannable QR sound cards, and PNG/SVG/WebM export.",
+  "extra": "live demo, a web app you can try right now in the browser"
+ },
+ {
+  "id": "pattern-tile-studio",
+  "title": "Pattern Tile Studio",
+  "group": "Browser studios",
+  "text": "Seamless pattern tiles from six generators that treat the tile as a torus, so edges always line up. Export SVG, CSS or PNG.",
+  "status": "",
+  "tags": [
+   "Geometry",
+   "Voronoi",
+   "SVG"
+  ],
+  "links": [
+   {
+    "label": "Try it",
+    "href": "https://nipuna-lakruwan.github.io/pattern-tile-studio/"
+   },
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/pattern-tile-studio"
+   }
+  ],
+  "about": "Mathematically seamless toroidal pattern generator (Truchet, Voronoi, Guilloche, Flow Field, Isometric, Wallpaper Groups) with K-Means photo palette extraction and SVG/CSS/4K PNG export.",
+  "extra": "live demo, a web app you can try right now in the browser"
+ },
+ {
+  "id": "vinyl-mockup-3d",
+  "title": "Vinyl Mockup 3D",
+  "group": "Browser studios",
+  "text": "3D mockups of a vinyl record, cassette, trading card or box with your artwork, built in code with Three.js. 4K PNG or turntable video.",
+  "status": "",
+  "tags": [
+   "Three.js",
+   "WebGL",
+   "PBR"
+  ],
+  "links": [
+   {
+    "label": "Try it",
+    "href": "https://nipuna-lakruwan.github.io/vinyl-mockup-3d/"
+   },
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/vinyl-mockup-3d"
+   }
+  ],
+  "about": "Interactive Three.js PBR 3D studio for Vinyl LP sleeves, transparent cassettes, holographic trading cards, and luxury boxes with 4K PNG and turntable WebM export.",
+  "extra": "live demo, a web app you can try right now in the browser"
+ },
+ {
+  "id": "kinetic-type-studio",
+  "title": "Kinetic Type Studio",
+  "group": "Browser studios",
+  "text": "Animated typography posters from six motion engines, reacting to music or your microphone. Export PNG, SVG or looping video.",
+  "status": "",
+  "tags": [
+   "Canvas",
+   "Web Audio",
+   "Motion"
+  ],
+  "links": [
+   {
+    "label": "Try it",
+    "href": "https://nipuna-lakruwan.github.io/kinetic-type-studio/"
+   },
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/kinetic-type-studio"
+   }
+  ],
+  "about": "Real-time kinetic typography and variable font poster studio with 6 motion engines, audio reactivity, and 4K PNG/SVG/WebM export.",
+  "extra": "live demo, a web app you can try right now in the browser"
+ },
+ {
+  "id": "ecg-arrhythmia-cnn",
+  "title": "ECG arrhythmia detection",
+  "group": "Machine learning, measured honestly",
+  "text": "A 1D CNN that catches 96% of ventricular beats in patients it never saw, and a demonstration of why splitting by beat instead of patient inflates macro-F1 from 0.53 to 0.93.",
+  "status": "",
+  "tags": [
+   "PyTorch",
+   "1D CNN",
+   "MIT-BIH"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/ecg-arrhythmia-cnn"
+   }
+  ],
+  "about": "1D CNN heartbeat classifier on MIT-BIH with an honest patient-level split: 96% recall on ventricular beats in unseen patients, and why beat-level splits inflate macro-F1 from 0.53 to 0.93. Includes a step-by-step lesson.",
+  "extra": "healthcare, medical, deep learning, signal processing, classification"
+ },
+ {
+  "id": "kepler-exoplanet-cnn",
+  "title": "Kepler exoplanet finder",
+  "group": "Machine learning, measured honestly",
+  "text": "Tells real planet transits from eclipsing binaries in NASA Kepler light curves: AUC 0.96 on held-out stars, with a Kepler-90 demo.",
+  "status": "",
+  "tags": [
+   "PyTorch",
+   "Astronomy",
+   "CNN"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/kepler-exoplanet-cnn"
+   }
+  ],
+  "about": "Astronet-style 1D CNN that tells real planet transits from eclipsing binaries in NASA Kepler light curves (AUC 0.96 on held-out stars), with a Kepler-90 demo and a step-by-step lesson.",
+  "extra": "astronomy, space, NASA, deep learning, classification"
+ },
+ {
+  "id": "mars-terrain-segmentation",
+  "title": "Mars terrain segmentation",
+  "group": "Machine learning, measured honestly",
+  "text": "A U-Net that labels Curiosity rover images as soil, bedrock, sand or big rock: 0.80 mIoU on NASA JPL's expert labels.",
+  "status": "",
+  "tags": [
+   "U-Net",
+   "ResNet-18",
+   "AI4Mars"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/mars-terrain-segmentation"
+   }
+  ],
+  "about": "U-Net (pretrained ResNet-18) that segments Curiosity Navcam images into soil, bedrock, sand and big rock on NASA JPL's AI4Mars (0.80 mIoU on expert labels), with a step-by-step lesson.",
+  "extra": "computer vision, space, NASA, rover, image segmentation, deep learning"
+ },
+ {
+  "id": "sentinel2-deforestation-unet",
+  "title": "Deforestation from space",
+  "group": "Machine learning, measured honestly",
+  "text": "Maps forest in free Sentinel-2 imagery (0.90 IoU on held-out areas) and finds newly cleared Amazon forest, checked against Global Forest Change.",
+  "status": "",
+  "tags": [
+   "U-Net",
+   "Sentinel-2",
+   "Leaflet"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/sentinel2-deforestation-unet"
+   }
+  ],
+  "about": "U-Net forest mapping on free Sentinel-2 imagery (0.90 IoU on held-out blocks) and multi-date change detection of newly cleared Amazon forest, checked against Hansen GFC, on an interactive Leaflet map. Includes a step-by-step lesson.",
+  "extra": "computer vision, satellite imagery, remote sensing, space, environment, image segmentation"
+ },
+ {
+  "id": "spacecraft-anomaly-lstm",
+  "title": "Spacecraft anomaly detection",
+  "group": "Machine learning, measured honestly",
+  "text": "An LSTM with label-free dynamic thresholds that flags anomalies in NASA SMAP and Curiosity telemetry, scored per event rather than per point.",
+  "status": "",
+  "tags": [
+   "LSTM",
+   "Time series",
+   "Apple MPS"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/spacecraft-anomaly-lstm"
+   }
+  ],
+  "about": "LSTM + label-free dynamic thresholding that flags anomalies in NASA SMAP and Curiosity (MSL) spacecraft telemetry. PyTorch on Apple MPS, honest event-level metrics, step-by-step lesson.",
+  "extra": "time series, anomaly detection, space, NASA, deep learning"
+ },
+ {
+  "id": "wlasl100-sign-recognition",
+  "title": "Sign language recognition",
+  "group": "Machine learning, measured honestly",
+  "text": "Recognises 100 ASL words live from a webcam with MediaPipe landmarks and a GRU: 75% top-1, and 67% on signers it never saw.",
+  "status": "",
+  "tags": [
+   "MediaPipe",
+   "GRU",
+   "Real time"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/wlasl100-sign-recognition"
+   }
+  ],
+  "about": "Real-time ASL word recognition from a webcam: MediaPipe hand/pose landmarks + a bidirectional GRU on WLASL100. 75% top-1 on the official split, 67% on signers never seen in training. Includes a step-by-step lesson.",
+  "extra": "computer vision, video, accessibility, deep learning, real time webcam"
+ },
+ {
+  "id": "energy-demand-forecast",
+  "title": "GB electricity demand",
+  "group": "Machine learning, measured honestly",
+  "text": "Day-ahead national demand forecasts at 4.2% MAPE, half the error of a week-ago baseline, using the weather forecast that was actually available the day before.",
+  "status": "",
+  "tags": [
+   "LightGBM",
+   "Conformal",
+   "Forecasting"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/energy-demand-forecast"
+   },
+   {
+    "label": "Model",
+    "href": "https://huggingface.co/nipuna02/gb-demand-forecast-decomposed"
+   }
+  ],
+  "about": "Day-ahead GB electricity demand forecasting: underlying demand minus embedded solar/wind, conformal intervals, benchmarked against the grid operator",
+  "extra": "time series forecasting, electricity, energy, weather"
+ },
+ {
+  "id": "movie-recommender",
+  "title": "Movie recommender",
+  "group": "Machine learning, measured honestly",
+  "text": "Five models on MovieLens-1M scored against the whole catalogue. A two-tower network wins (Recall@10 0.129 vs 0.087 for EASE) and handles brand-new movies.",
+  "status": "",
+  "tags": [
+   "PyTorch",
+   "EASE",
+   "FastAPI"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/movie-recommender"
+   },
+   {
+    "label": "Model",
+    "href": "https://huggingface.co/nipuna02/movielens-two-tower-ease"
+   }
+  ],
+  "about": "MovieLens-1M recommender: EASE, numpy ALS and a PyTorch two-tower model with cold start, full-catalogue evaluation, FastAPI demo",
+  "extra": "recommender system, recommendation, deep learning"
+ },
+ {
+  "id": "credit-card-fraud",
+  "title": "Credit-card fraud detection",
+  "group": "Machine learning, measured honestly",
+  "text": "Fraud detection on a time-ordered split with bootstrap confidence intervals and a cost model: PR-AUC 0.80.",
+  "status": "",
+  "tags": [
+   "LightGBM",
+   "Imbalanced data",
+   "Cost model"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/credit-card-fraud"
+   },
+   {
+    "label": "Model",
+    "href": "https://huggingface.co/nipuna02/credit-card-fraud-lightgbm"
+   }
+  ],
+  "about": "Credit-card fraud detection with a time-ordered split, bootstrap CIs and a cost model (PR-AUC 0.80)",
+  "extra": "fraud detection, classification, finance, tabular data"
+ },
+ {
+  "id": "diffusion-from-scratch",
+  "title": "Diffusion from scratch",
+  "group": "From scratch, on an 8 GB laptop",
+  "text": "A DDPM with classifier-free guidance and DDIM sampling, written in PyTorch and trained on an 8 GB laptop. Noise in, digits out.",
+  "status": "",
+  "tags": [
+   "PyTorch",
+   "DDPM",
+   "DDIM"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/diffusion-from-scratch"
+   }
+  ],
+  "about": "A small DDPM (denoising diffusion) written from scratch in PyTorch, trained on MNIST on an 8 GB M1",
+  "extra": "generative AI, image generation, generate images, deep learning"
+ },
+ {
+  "id": "ppo-from-scratch",
+  "title": "PPO from scratch",
+  "group": "From scratch, on an 8 GB laptop",
+  "text": "About 200 lines of PyTorch that teach a lunar lander to land: 97% of unseen test episodes succeed, trained on a laptop CPU.",
+  "status": "",
+  "tags": [
+   "PyTorch",
+   "RL",
+   "GAE"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/ppo-from-scratch"
+   }
+  ],
+  "about": "Proximal Policy Optimization written from scratch in PyTorch, solving LunarLander on a laptop CPU",
+  "extra": "reinforcement learning, RL agent, deep learning"
+ },
+ {
+  "id": "clip-image-search",
+  "title": "CLIP-style image search",
+  "group": "From scratch, on an 8 GB laptop",
+  "text": "Type a sentence, find the photo: a contrastive image-text model trained on Flickr8k puts the right photo in the top 10 of 1,000 for 6 out of 10 captions.",
+  "status": "",
+  "tags": [
+   "PyTorch",
+   "Contrastive",
+   "Transformer"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/clip-image-search"
+   }
+  ],
+  "about": "CLIP-style contrastive image-text search trained on Flickr8k on an 8 GB M1",
+  "extra": "computer vision, multimodal, image search, deep learning"
+ },
+ {
+  "id": "snake-rl",
+  "title": "Snake with Double DQN",
+  "group": "From scratch, on an 8 GB laptop",
+  "text": "An original Snake game and a Double DQN that learns it from scratch: 50 apples a game on a 10x10 board, against 31 for a hand-written flood-fill policy.",
+  "status": "",
+  "tags": [
+   "PyTorch",
+   "DQN",
+   "Pygame"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/snake-rl"
+   },
+   {
+    "label": "Model",
+    "href": "https://huggingface.co/nipuna02/snake-dqn"
+   }
+  ],
+  "about": "Original Snake game + Double DQN from scratch: 50 apples/game on 10x10 with flood-fill features (vs 31 for a hand-written policy)",
+  "extra": "reinforcement learning, RL agent, game AI, deep learning"
+ },
+ {
+  "id": "vae-latent-space",
+  "title": "VAE latent space",
+  "group": "From scratch, on an 8 GB laptop",
+  "text": "A variational autoencoder that morphs a sneaker into a boot through its latent space, with an importance-sampled likelihood bound.",
+  "status": "",
+  "tags": [
+   "PyTorch",
+   "VAE",
+   "Fashion-MNIST"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/vae-latent-space"
+   }
+  ],
+  "about": "A convolutional variational autoencoder from scratch in PyTorch: latent maps, interpolation and an importance-sampled likelihood on Fashion-MNIST",
+  "extra": "generative AI, image generation, generate images, deep learning"
+ },
+ {
+  "id": "AndroidMirror-macOS",
+  "title": "Android Mirror for macOS",
+  "group": "Native macOS",
+  "text": "A native SwiftUI front end for finding, connecting and controlling Android phones over ADB and scrcpy, with honest docs about what's verified.",
+  "status": "",
+  "tags": [
+   "SwiftUI",
+   "ADB",
+   "scrcpy"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/AndroidMirror-macOS"
+   }
+  ],
+  "about": "Native SwiftUI macOS frontend for Android mirroring with ADB and scrcpy. Free and open source.",
+  "extra": ""
+ },
+ {
+  "id": "PulseEQ",
+  "title": "PulseEQ",
+  "group": "Native macOS",
+  "text": "A system-wide 10-band equalizer in the menu bar, with stereo meters, nine presets and automatic headroom so nothing clips. No drivers to install.",
+  "status": "",
+  "tags": [
+   "Swift",
+   "Core Audio",
+   "DSP"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/PulseEQ"
+   }
+  ],
+  "about": "Native macOS system audio equalizer with colored stereo meters, presets, and headroom protection.",
+  "extra": ""
+ },
+ {
+  "id": "visa-photo-guide",
+  "title": "Visa Photo Guide",
+  "group": "Native macOS",
+  "text": "Crop passport and visa photos to official country rules, entirely in the browser. No uploads, no AI retouching, no libraries.",
+  "status": "",
+  "tags": [
+   "JavaScript",
+   "Canvas",
+   "Privacy"
+  ],
+  "links": [
+   {
+    "label": "Try it",
+    "href": "https://nipuna-lakruwan.github.io/visa-photo-guide/"
+   },
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/visa-photo-guide"
+   }
+  ],
+  "about": "Private browser-based visa and passport photo guidance with live crop, resize and official country rules. No AI editing.",
+  "extra": "live demo, a web app you can try right now in the browser"
+ },
+ {
+  "id": "weather-sentinel",
+  "title": "Weather Sentinel",
+  "group": "DevOps, data and full-stack",
+  "text": "Checks the rain between home and campus every 4 hours and pings Telegram only when it matters. Dockerized, scheduled by GitHub Actions, no server.",
+  "status": "",
+  "tags": [
+   "Python",
+   "Docker",
+   "Actions cron"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/weather-sentinel"
+   }
+  ],
+  "about": "A cloud-native, automated weather monitoring system designed to optimize daily commuting and schedule planning.",
+  "extra": "weather alerts, automation, DevOps"
+ },
+ {
+  "id": "news-dashboard",
+  "title": "Lanka News Dashboard",
+  "group": "DevOps, data and full-stack",
+  "text": "Two services on a private Docker network that show, side by side, what a Redis cache hit saves over a miss.",
+  "status": "",
+  "tags": [
+   "Redis",
+   "Compose",
+   "Streamlit"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/news-dashboard"
+   }
+  ],
+  "about": "",
+  "extra": ""
+ },
+ {
+  "id": "face-recognition-based-attendance-system-py",
+  "title": "Face-recognition attendance",
+  "group": "DevOps, data and full-stack",
+  "text": "Marks student attendance in real time from a webcam. Recognises several faces at once, with per-person cooldowns so nobody is counted twice.",
+  "status": "",
+  "tags": [
+   "Python",
+   "face_recognition",
+   "OpenCV"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/face-recognition-based-attendance-system-py"
+   }
+  ],
+  "about": "A modern, real-time attendance tracking system that uses computer vision and facial recognition technology to automatically mark student attendance.",
+  "extra": "computer vision, face recognition, real time webcam"
+ },
+ {
+  "id": "A-Scalable-Content-Based-Recommendation-System-for-Sri-Lankan-Tourism",
+  "title": "Sri Lankan tourism recommender",
+  "group": "DevOps, data and full-stack",
+  "text": "Recommends places to stay from real Sri Lankan Airbnb listings, using engineered features and cosine similarity on Spark.",
+  "status": "",
+  "tags": [
+   "PySpark",
+   "Cosine similarity",
+   "Jupyter"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/A-Scalable-Content-Based-Recommendation-System-for-Sri-Lankan-Tourism"
+   }
+  ],
+  "about": "",
+  "extra": ""
+ },
+ {
+  "id": "Flexin",
+  "title": "PulsePlus",
+  "group": "DevOps, data and full-stack",
+  "text": "A full-stack fitness platform with AI-generated workouts, a community feed and a store.",
+  "status": "",
+  "tags": [
+   "React",
+   "Express",
+   "MongoDB"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/Flexin"
+   }
+  ],
+  "about": "PulsePlus is a full-stack health and fitness platform built with React, Express, MongoDB, and Python. It features AI-powered workout generation, a social community feed, and an integrated fitness eCommerce store.",
+  "extra": ""
+ },
+ {
+  "id": "selenium-webform-pom",
+  "title": "Selenium web-form automation",
+  "group": "DevOps, data and full-stack",
+  "text": "Data-driven UI tests with the Page Object Model, TestNG, Excel test data and failure screenshots.",
+  "status": "",
+  "tags": [
+   "Java",
+   "Selenium",
+   "TestNG"
+  ],
+  "links": [
+   {
+    "label": "Code",
+    "href": "https://github.com/Nipuna-Lakruwan/selenium-webform-pom"
+   }
+  ],
+  "about": "Selenium WebDriver automation of web form using POM, TestNG, Excel data & screenshots",
+  "extra": ""
+ },
+ {
+  "id": "haystack-deepset",
+  "title": "Haystack (deepset)",
+  "group": "Open source",
+  "text": "The in-memory BM25 store cut Hindi, Tamil, Sinhala and Arabic words into fragments, so searches matched the wrong documents. I fixed the default tokenizer and added tests; the maintainer simplified it and merged it.",
+  "status": "Merged · 26 Nov 2026",
+  "tags": [
+   "Python",
+   "BM25",
+   "Unicode"
+  ],
+  "links": [
+   {
+    "label": "Pull request",
+    "href": "https://github.com/deepset-ai/haystack/pull/13781"
+   }
+  ],
+  "about": "",
+  "extra": "open-source contribution, pull request to a popular library, upstream bug fix, Unicode, Sinhala, Tamil",
+  "local": "සිංහල සෙවුම தமிழ் தேடல்"
+ },
+ {
+  "id": "bm25s",
+  "title": "bm25s",
+  "group": "Open source",
+  "text": "The same bug in a fast BM25 library that LlamaIndex builds on: voweled Arabic words vanished from the index. The new default keeps combining marks, and English output is unchanged on 200,000 random test strings.",
+  "status": "In review",
+  "tags": [
+   "Python",
+   "Regex",
+   "Unicode"
+  ],
+  "links": [
+   {
+    "label": "Pull request",
+    "href": "https://github.com/xhluca/bm25s/pull/239"
+   }
+  ],
+  "about": "",
+  "extra": "open-source contribution, pull request to a popular library, upstream bug fix, Unicode, Sinhala, Tamil",
+  "local": "සිංහල தமிழ்"
+ },
+ {
+  "id": "fastembed-qdrant",
+  "title": "fastembed (Qdrant)",
+  "group": "Open source",
+  "text": "BM25 sparse embeddings dropped vowel signs, so the Tamil word for \"Tamil\" also matched \"younger brother\". Fixed the tokenizer, kept English token IDs stable, and added tests for five scripts.",
+  "status": "In review",
+  "tags": [
+   "Python",
+   "Sparse embeddings",
+   "Unicode"
+  ],
+  "links": [
+   {
+    "label": "Pull request",
+    "href": "https://github.com/qdrant/fastembed/pull/887"
+   }
+  ],
+  "about": "",
+  "extra": "open-source contribution, pull request to a popular library, upstream bug fix, Unicode, Sinhala, Tamil",
+  "local": "සිංහල தமிழ்"
+ },
+ {
+  "id": "Java-Project-Based-Learning",
+  "title": "Java Project-Based Learning",
+  "group": "Teaching",
+  "text": "A path of progressively harder Java projects for beginners. My most-starred repo.",
+  "status": "",
+  "tags": [
+   "Java",
+   "Teaching"
+  ],
+  "links": [
+   {
+    "label": "Open",
+    "href": "https://github.com/Nipuna-Lakruwan/Java-Project-Based-Learning"
+   }
+  ],
+  "about": "I’ll guide you through this journey with progressively complex projects, covering key concepts."
+ }
+]

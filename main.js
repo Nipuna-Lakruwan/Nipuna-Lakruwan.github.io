@@ -251,6 +251,8 @@
     work: "These are the good ones. The C++ calculators are in witness protection.",
     "lanka-rag": "Singlish search tops out at 0.31. Even I could do better. Probably.",
     mwf: "Hey, that's me! Nine moods and counting. Mostly grumpy.",
+    ask: "Go on, ask me something. I run a whole search engine now. In your browser. I'm basically Google.",
+    results: "See the grey bar? He kept the one where the baseline won. Honest to a fault.",
     oss: "He found a bug in his own benchmark, then fixed it in other people's libraries. Bold.",
     numbers: "Every number here is true. The tea one is an underestimate.",
     path: "From console calculators to retrieval benchmarks. Character development!",
@@ -520,4 +522,10 @@
     "%c  ___________\n |  ^     ^  |\n |     ‿     |   Oh hi! You opened DevTools.\n |___________|   That's exactly what a great hire would do.\n/_____________\\  → try typing  sudo hire nipuna  in the terminal at the bottom.",
     "font-family: monospace; color: #2f6fd6; font-size: 12px;"
   );
+
+  // ---------- Hook for ai.js (the search reacts through the mascot) ----------
+  window.portfolioSay = (text, mood) => {
+    const top = scrollY < 300 || !buddy.classList.contains("on");
+    say(top ? heroFace : buddyFace, top ? heroBubble : buddyBubble, text, mood);
+  };
 })();

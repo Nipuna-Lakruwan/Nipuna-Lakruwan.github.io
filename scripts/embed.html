@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Computes the project embeddings with the same model and library the site uses for queries.
+     Serve the repo root (python3 -m http.server), open /scripts/embed.html, then read window.result
+     and save it as data/embeddings.json. -->
+<meta charset="utf-8">
+<title>Embed corpus</title>
+<pre id="log">loading…</pre>
+<script type="module">
+import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2";
+const log = (m) => (document.getElementById("log").textContent += "\n" + m);
+const docs = await (await fetch("../data/corpus.json")).json();
+const embed = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", { dtype: "q8" });
+const text = (d) => `${d.title}. ${d.text} ${d.about} ${d.extra || ""}. ${d.tags.join(", ")}. ${d.group}.`;
+const out = await embed(docs.map(text), { pooling: "mean", normalize: true });
+const vecs = out.tolist();
+window.result = { model: "Xenova/all-MiniLM-L6-v2", dtype: "q8", dim: vecs[0].length,
+  ids: docs.map((d) => d.id), vectors: vecs.map((v) => v.map((x) => Math.round(x * 1e4) / 1e4)) };
+log(`done: ${vecs.length} x ${vecs[0].length}`);
+if (location.hostname === "127.0.0.1") {
+  // Local helper server only: save the result straight into data/embeddings.json.
+  const b64 = (v) => { let s = ""; new Uint8Array(new Int8Array(v.map((x) => Math.max(-127, Math.min(127, Math.round(x * 127))))).buffer).forEach((c) => (s += String.fromCharCode(c))); return btoa(s); };
+  const body = JSON.stringify({ ...window.result, scale: 127, vectors: window.result.vectors.map(b64) });
+  fetch("/save-embeddings", { method: "POST", body }).then((r) => log(`saved: ${r.status}`)).catch(() => log("not saved"));
+}
+</script>
