@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nipuna Lakruwan · Software engineer becoming an AI engineer</title>
-<meta name="description" content="Nipuna Lakruwan builds software that thinks: a Sinhala retrieval benchmark on PyPI, a Mac that complains through a local LLM, and native macOS apps. Kandana, Sri Lanka. Open to remote work.">
+<meta name="description" content="Nipuna Lakruwan builds software that thinks: a Sinhala retrieval benchmark on PyPI, Sinhala and Tamil fixes in Haystack and other open-source search libraries, AI for Sri Lankan news and floods, and a Mac that complains through a local LLM. Kandana, Sri Lanka. Open to remote work.">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://nipuna-lakruwan.github.io/">
@@ -33,9 +33,10 @@
   "sameAs": [
     "https://github.com/Nipuna-Lakruwan",
     "https://www.linkedin.com/in/nipuna-lakruwan-6b740627a",
-    "https://pypi.org/project/lanka-rag/"
+    "https://pypi.org/project/lanka-rag/",
+    "https://huggingface.co/nipuna02"
   ],
-  "knowsAbout": ["Retrieval-augmented generation", "Embeddings", "Sinhala NLP", "LangChain", "Ollama", "Swift", "SwiftUI", "Docker", "GitHub Actions"]
+  "knowsAbout": ["Retrieval-augmented generation", "Embeddings", "Sinhala NLP", "PyTorch", "Time-series forecasting", "LangChain", "Ollama", "TypeScript", "WebGL", "Swift", "SwiftUI", "Docker", "GitHub Actions"]
 }
 </script>
 </head>
@@ -50,6 +51,7 @@
     </a>
     <ul>
       <li><a href="#work">Work</a></li>
+      <li><a href="#oss">Open source</a></li>
       <li><a href="#path">Path</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -68,8 +70,9 @@
         <h1>I build software that <em>thinks</em>, and I measure whether it does.</h1>
         <p class="lede">
           Software engineer moving into AI engineering, from Kandana, Sri Lanka. Lately: an open benchmark of
-          which embedding models understand Sinhala (now on PyPI), a Mac that complains out loud through a
-          local LLM, and native macOS apps in SwiftUI.
+          which embedding models understand Sinhala (now on PyPI), fixes so open-source search libraries stop
+          cutting Sinhala and Tamil words apart (one merged into Haystack), AI for Sri Lankan news and floods,
+          and a Mac that complains out loud through a local LLM.
         </p>
         <ul class="pills">
           <li class="pill live">Open to remote work</li>
@@ -162,6 +165,287 @@
              alt="Nine laptop faces: thriving, chilling, sweating, hangry, overwhelmed, bloated, sleepy, worried and cramped">
       </article>
 
+      <h3 class="group-title">AI for Sri Lanka</h3>
+      <div class="grid">
+        <article class="card reveal">
+          <span class="stars" data-repo="lanka-news-lens"></span>
+          <h3>Lanka News Lens</h3>
+          <p>136k Sri Lankan news articles in Sinhala, Tamil and English, clustered into stories across languages, with daily trilingual briefs from a local 4B LLM where every sentence cites its source.</p>
+          <p class="footnote">My fine-tuned classifier lost to TF-IDF. It says so in the README, in bold.</p>
+          <ul class="tags"><li>bge-m3</li><li>Clustering</li><li>Local LLM</li><li>Static site</li></ul>
+          <div class="links">
+            <a href="https://nipuna-lakruwan.github.io/lanka-news-lens/">Live site →</a>
+            <a href="https://github.com/Nipuna-Lakruwan/lanka-news-lens">Code →</a>
+            <a href="https://huggingface.co/nipuna02/lk-news-topic-classifier">Model →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="lanka-flood-forecast"></span>
+          <h3>Lanka Flood Forecast</h3>
+          <p>Forecasts river levels at 39 gauging stations 6 to 24 hours ahead from open Irrigation Department data, and warns 3 hours earlier than a trend baseline at the same false-alarm rate. The map refreshes itself every 3 hours.</p>
+          <p class="footnote">Tested on Cyclone Ditwah's floods. A research prototype, not an official warning.</p>
+          <ul class="tags"><li>LightGBM</li><li>Time series</li><li>GitHub Actions</li><li>Leaflet</li></ul>
+          <div class="links">
+            <a href="https://nipuna-lakruwan.github.io/lanka-flood-forecast/">Live map →</a>
+            <a href="https://github.com/Nipuna-Lakruwan/lanka-flood-forecast">Code →</a>
+            <a href="https://huggingface.co/nipuna02/lanka-flood-forecast">Model →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="singlish-sinhala-translit"></span>
+          <h3>Singlish to Sinhala</h3>
+          <p>A character-level transformer that turns romanized Sinhala ("mama gedara yanawa") into Sinhala script: 5.4% character error rate, against 9.0% for a dictionary baseline, on held-out real sentences.</p>
+          <p class="footnote">For everyone who texts in Sinhala with an English keyboard. So, everyone.</p>
+          <ul class="tags"><li>PyTorch</li><li>Transformer</li><li>Seq2seq</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/singlish-sinhala-translit">Code →</a>
+            <a href="https://huggingface.co/nipuna02/singlish-sinhala-char-transformer">Model →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="tiny-gpt-sinhala"></span>
+          <h3>Tiny GPT for Sinhala</h3>
+          <p>A 13.9M-parameter GPT written from scratch, with its own BPE tokenizer, trained on Sinhala and English Wikipedia on an 8 GB laptop. Includes a fix for how the standard GPT-2 tokenizer mangles Sinhala.</p>
+          <ul class="tags"><li>PyTorch</li><li>Transformer</li><li>BPE</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/tiny-gpt-sinhala">Code →</a>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="group-title">Browser studios · nine apps, no servers</h3>
+      <div class="grid">
+        <article class="card reveal">
+          <span class="stars" data-repo="visual-qr-studio"></span>
+          <h3>Visual QR Studio</h3>
+          <p>Blends a picture into a QR code at the module level, then decodes it in the browser to check it still scans before you export.</p>
+          <ul class="tags"><li>TypeScript</li><li>Canvas</li><li>jsQR</li></ul>
+          <div class="links">
+            <a href="https://nipuna-lakruwan.github.io/visual-qr-studio/">Try it →</a>
+            <a href="https://github.com/Nipuna-Lakruwan/visual-qr-studio">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="stego-vault-studio"></span>
+          <h3>Stego Vault Studio</h3>
+          <p>Hides an AES-256-GCM encrypted message or file in a PNG's lowest bits, with a forensic lab that shows exactly which pixels changed.</p>
+          <ul class="tags"><li>Web Crypto</li><li>LSB</li><li>TypeScript</li></ul>
+          <div class="links">
+            <a href="https://nipuna-lakruwan.github.io/stego-vault-studio/">Try it →</a>
+            <a href="https://github.com/Nipuna-Lakruwan/stego-vault-studio">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="city-map-poster-studio"></span>
+          <h3>City Map Poster Studio</h3>
+          <p>Street map posters of any city from OpenStreetMap, with your Strava or GPX route drawn on top. PNG or SVG for print.</p>
+          <ul class="tags"><li>OpenStreetMap</li><li>GPX</li><li>SVG</li></ul>
+          <div class="links">
+            <a href="https://nipuna-lakruwan.github.io/city-map-poster-studio/">Try it →</a>
+            <a href="https://github.com/Nipuna-Lakruwan/city-map-poster-studio">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="shader-mesh-studio"></span>
+          <h3>Shader Mesh Studio</h3>
+          <p>Animated GLSL mesh gradients shaped by draggable colour points, with a live WCAG contrast check and CSS, Tailwind or React export.</p>
+          <ul class="tags"><li>WebGL</li><li>GLSL</li><li>WCAG</li></ul>
+          <div class="links">
+            <a href="https://nipuna-lakruwan.github.io/shader-mesh-studio/">Try it →</a>
+            <a href="https://github.com/Nipuna-Lakruwan/shader-mesh-studio">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="riso-dither-lab"></span>
+          <h3>Riso Dither Lab</h3>
+          <p>Eight print processes run pixel by pixel on your photo: Risograph duotone, Floyd-Steinberg, Atkinson, Bayer, CMYK halftone and Braille art.</p>
+          <ul class="tags"><li>ImageData</li><li>Dithering</li><li>TypeScript</li></ul>
+          <div class="links">
+            <a href="https://nipuna-lakruwan.github.io/riso-dither-lab/">Try it →</a>
+            <a href="https://github.com/Nipuna-Lakruwan/riso-dither-lab">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="soundwave-art-studio"></span>
+          <h3>Soundwave Art Studio</h3>
+          <p>Turns a song or a voice note into a printable waveform poster, with a scannable QR code that links to the track.</p>
+          <ul class="tags"><li>Web Audio</li><li>Canvas</li><li>SVG</li></ul>
+          <div class="links">
+            <a href="https://nipuna-lakruwan.github.io/soundwave-art-studio/">Try it →</a>
+            <a href="https://github.com/Nipuna-Lakruwan/soundwave-art-studio">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="pattern-tile-studio"></span>
+          <h3>Pattern Tile Studio</h3>
+          <p>Seamless pattern tiles from six generators that treat the tile as a torus, so edges always line up. Export SVG, CSS or PNG.</p>
+          <ul class="tags"><li>Geometry</li><li>Voronoi</li><li>SVG</li></ul>
+          <div class="links">
+            <a href="https://nipuna-lakruwan.github.io/pattern-tile-studio/">Try it →</a>
+            <a href="https://github.com/Nipuna-Lakruwan/pattern-tile-studio">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="vinyl-mockup-3d"></span>
+          <h3>Vinyl Mockup 3D</h3>
+          <p>3D mockups of a vinyl record, cassette, trading card or box with your artwork, built in code with Three.js. 4K PNG or turntable video.</p>
+          <ul class="tags"><li>Three.js</li><li>WebGL</li><li>PBR</li></ul>
+          <div class="links">
+            <a href="https://nipuna-lakruwan.github.io/vinyl-mockup-3d/">Try it →</a>
+            <a href="https://github.com/Nipuna-Lakruwan/vinyl-mockup-3d">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="kinetic-type-studio"></span>
+          <h3>Kinetic Type Studio</h3>
+          <p>Animated typography posters from six motion engines, reacting to music or your microphone. Export PNG, SVG or looping video.</p>
+          <ul class="tags"><li>Canvas</li><li>Web Audio</li><li>Motion</li></ul>
+          <div class="links">
+            <a href="https://nipuna-lakruwan.github.io/kinetic-type-studio/">Try it →</a>
+            <a href="https://github.com/Nipuna-Lakruwan/kinetic-type-studio">Code →</a>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="group-title">Machine learning, measured honestly</h3>
+      <div class="grid">
+        <article class="card reveal">
+          <span class="stars" data-repo="ecg-arrhythmia-cnn"></span>
+          <h3>ECG arrhythmia detection</h3>
+          <p>A 1D CNN that catches 96% of ventricular beats in patients it never saw, and a demonstration of why splitting by beat instead of patient inflates macro-F1 from 0.53 to 0.93.</p>
+          <ul class="tags"><li>PyTorch</li><li>1D CNN</li><li>MIT-BIH</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/ecg-arrhythmia-cnn">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="kepler-exoplanet-cnn"></span>
+          <h3>Kepler exoplanet finder</h3>
+          <p>Tells real planet transits from eclipsing binaries in NASA Kepler light curves: AUC 0.96 on held-out stars, with a Kepler-90 demo.</p>
+          <ul class="tags"><li>PyTorch</li><li>Astronomy</li><li>CNN</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/kepler-exoplanet-cnn">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="mars-terrain-segmentation"></span>
+          <h3>Mars terrain segmentation</h3>
+          <p>A U-Net that labels Curiosity rover images as soil, bedrock, sand or big rock: 0.80 mIoU on NASA JPL's expert labels.</p>
+          <ul class="tags"><li>U-Net</li><li>ResNet-18</li><li>AI4Mars</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/mars-terrain-segmentation">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="sentinel2-deforestation-unet"></span>
+          <h3>Deforestation from space</h3>
+          <p>Maps forest in free Sentinel-2 imagery (0.90 IoU on held-out areas) and finds newly cleared Amazon forest, checked against Global Forest Change.</p>
+          <ul class="tags"><li>U-Net</li><li>Sentinel-2</li><li>Leaflet</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/sentinel2-deforestation-unet">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="spacecraft-anomaly-lstm"></span>
+          <h3>Spacecraft anomaly detection</h3>
+          <p>An LSTM with label-free dynamic thresholds that flags anomalies in NASA SMAP and Curiosity telemetry, scored per event rather than per point.</p>
+          <ul class="tags"><li>LSTM</li><li>Time series</li><li>Apple MPS</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/spacecraft-anomaly-lstm">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="wlasl100-sign-recognition"></span>
+          <h3>Sign language recognition</h3>
+          <p>Recognises 100 ASL words live from a webcam with MediaPipe landmarks and a GRU: 75% top-1, and 67% on signers it never saw.</p>
+          <ul class="tags"><li>MediaPipe</li><li>GRU</li><li>Real time</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/wlasl100-sign-recognition">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="energy-demand-forecast"></span>
+          <h3>GB electricity demand</h3>
+          <p>Day-ahead national demand forecasts at 4.2% MAPE, half the error of a week-ago baseline, using the weather forecast that was actually available the day before.</p>
+          <ul class="tags"><li>LightGBM</li><li>Conformal</li><li>Forecasting</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/energy-demand-forecast">Code →</a>
+            <a href="https://huggingface.co/nipuna02/gb-demand-forecast-decomposed">Model →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="movie-recommender"></span>
+          <h3>Movie recommender</h3>
+          <p>Five models on MovieLens-1M scored against the whole catalogue. A two-tower network wins (Recall@10 0.129 vs 0.087 for EASE) and handles brand-new movies.</p>
+          <ul class="tags"><li>PyTorch</li><li>EASE</li><li>FastAPI</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/movie-recommender">Code →</a>
+            <a href="https://huggingface.co/nipuna02/movielens-two-tower-ease">Model →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="credit-card-fraud"></span>
+          <h3>Credit-card fraud detection</h3>
+          <p>Fraud detection on a time-ordered split with bootstrap confidence intervals and a cost model: PR-AUC 0.80.</p>
+          <ul class="tags"><li>LightGBM</li><li>Imbalanced data</li><li>Cost model</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/credit-card-fraud">Code →</a>
+            <a href="https://huggingface.co/nipuna02/credit-card-fraud-lightgbm">Model →</a>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="group-title">From scratch, on an 8 GB laptop</h3>
+      <div class="grid">
+        <article class="card reveal">
+          <span class="stars" data-repo="diffusion-from-scratch"></span>
+          <h3>Diffusion from scratch</h3>
+          <p>A DDPM with classifier-free guidance and DDIM sampling, written in PyTorch and trained on an 8 GB laptop. Noise in, digits out.</p>
+          <ul class="tags"><li>PyTorch</li><li>DDPM</li><li>DDIM</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/diffusion-from-scratch">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="ppo-from-scratch"></span>
+          <h3>PPO from scratch</h3>
+          <p>About 200 lines of PyTorch that teach a lunar lander to land: 97% of unseen test episodes succeed, trained on a laptop CPU.</p>
+          <ul class="tags"><li>PyTorch</li><li>RL</li><li>GAE</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/ppo-from-scratch">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="clip-image-search"></span>
+          <h3>CLIP-style image search</h3>
+          <p>Type a sentence, find the photo: a contrastive image-text model trained on Flickr8k puts the right photo in the top 10 of 1,000 for 6 out of 10 captions.</p>
+          <ul class="tags"><li>PyTorch</li><li>Contrastive</li><li>Transformer</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/clip-image-search">Code →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="snake-rl"></span>
+          <h3>Snake with Double DQN</h3>
+          <p>An original Snake game and a Double DQN that learns it from scratch: 50 apples a game on a 10x10 board, against 31 for a hand-written flood-fill policy.</p>
+          <p class="footnote">Without the flood-fill features it scored 19. It needed a hint. We all do.</p>
+          <ul class="tags"><li>PyTorch</li><li>DQN</li><li>Pygame</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/snake-rl">Code →</a>
+            <a href="https://huggingface.co/nipuna02/snake-dqn">Model →</a>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="stars" data-repo="vae-latent-space"></span>
+          <h3>VAE latent space</h3>
+          <p>A variational autoencoder that morphs a sneaker into a boot through its latent space, with an importance-sampled likelihood bound.</p>
+          <ul class="tags"><li>PyTorch</li><li>VAE</li><li>Fashion-MNIST</li></ul>
+          <div class="links">
+            <a href="https://github.com/Nipuna-Lakruwan/vae-latent-space">Code →</a>
+          </div>
+        </article>
+      </div>
+
       <h3 class="group-title">Native macOS</h3>
       <div class="grid">
         <article class="card reveal">
@@ -253,6 +537,39 @@
     </div>
   </section>
 
+  <section id="oss" data-buddy="oss">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Open source: teaching search libraries to read Sinhala</h2>
+        <p>My benchmark found that Python's <code>\w</code> cuts Sinhala words apart. So I fixed it where people actually use it.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <p class="status merged">Merged · 26 Nov 2026</p>
+          <h3>Haystack (deepset)</h3>
+          <p>The in-memory BM25 store cut Hindi, Tamil, Sinhala and Arabic words into fragments, so searches matched the wrong documents. I fixed the default tokenizer and added tests; the maintainer simplified it and merged it.</p>
+          <p class="footnote">The maintainer rewrote half of it. It still counts. I checked.</p>
+          <ul class="tags"><li>Python</li><li>BM25</li><li>Unicode</li></ul>
+          <div class="links"><a href="https://github.com/deepset-ai/haystack/pull/13781">Pull request →</a></div>
+        </article>
+        <article class="card reveal">
+          <p class="status review">In review</p>
+          <h3>bm25s</h3>
+          <p>The same bug in a fast BM25 library that LlamaIndex builds on: voweled Arabic words vanished from the index. The new default keeps combining marks, and English output is unchanged on 200,000 random test strings.</p>
+          <ul class="tags"><li>Python</li><li>Regex</li><li>Unicode</li></ul>
+          <div class="links"><a href="https://github.com/xhluca/bm25s/pull/239">Pull request →</a></div>
+        </article>
+        <article class="card reveal">
+          <p class="status review">In review</p>
+          <h3>fastembed (Qdrant)</h3>
+          <p>BM25 sparse embeddings dropped vowel signs, so the Tamil word for "Tamil" also matched "younger brother". Fixed the tokenizer, kept English token IDs stable, and added tests for five scripts.</p>
+          <ul class="tags"><li>Python</li><li>Sparse embeddings</li><li>Unicode</li></ul>
+          <div class="links"><a href="https://github.com/qdrant/fastembed/pull/887">Pull request →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="numbers" data-buddy="numbers">
     <div class="wrap">
       <div class="section-head">
@@ -280,7 +597,8 @@
         <li class="reveal"><span class="when">2023–24</span><h3>Fundamentals</h3><p>Dozens of small C++, Java and JavaScript programs: games, calculators, a banking system that, thankfully, never held real money. Plus a Java course people still star.</p></li>
         <li class="reveal"><span class="when">2025</span><h3>Full-stack and ML coursework</h3><p>React, Laravel and Express apps, Selenium test suites, a PySpark recommender and face-recognition attendance.</p></li>
         <li class="reveal"><span class="when">Late 2025</span><h3>DevOps</h3><p>Docker, Compose, Redis and GitHub Actions: services that run themselves on a schedule, so I can sleep. (I don't, but I could.)</p></li>
-        <li class="reveal now"><span class="when">2026 · now</span><h3>Native apps and AI</h3><p>SwiftUI macOS apps, local LLMs, and measuring Sinhala retrieval instead of guessing. Also, a laptop with feelings. Long story.</p></li>
+        <li class="reveal"><span class="when">Early 2026</span><h3>Native apps</h3><p>SwiftUI macOS apps, a system-wide equalizer, and a laptop with feelings. Long story.</p></li>
+        <li class="reveal now"><span class="when">Late 2026 · now</span><h3>AI engineering and open source</h3><p>Measuring Sinhala retrieval instead of guessing, then fixing the bug it found in Haystack and other libraries. Forecasting, vision and RL models, many written from scratch on an 8 GB laptop.</p></li>
       </ol>
     </div>
   </section>
@@ -292,10 +610,10 @@
         <p>No 99% bars. Nobody is 99% at CSS. Not even CSS.</p>
       </div>
       <div class="skills">
-        <div class="card reveal"><h3>AI and retrieval</h3><ul><li>Python</li><li>LangChain</li><li>Ollama, local LLMs</li><li>Embeddings, BM25, hybrid search</li><li>Retrieval evaluation (nDCG, bootstrap CIs)</li></ul></div>
+        <div class="card reveal"><h3>AI and retrieval</h3><ul><li>Python, PyTorch (Apple MPS)</li><li>LangChain, Ollama, local LLMs</li><li>Embeddings, BM25, hybrid search</li><li>LightGBM, time-series forecasting</li><li>Honest evaluation (held-out splits, bootstrap CIs)</li></ul></div>
         <div class="card reveal"><h3>Apple platforms</h3><ul><li>Swift 6, SwiftUI</li><li>AppKit, menu-bar apps</li><li>Core Audio, AVFoundation</li><li>IOKit, Mach system stats</li><li>Swift Testing</li></ul></div>
         <div class="card reveal"><h3>DevOps</h3><ul><li>Docker, Compose</li><li>GitHub Actions, trusted publishing</li><li>Linux, Bash</li><li>Redis</li><li>uv, Ruff, pytest</li></ul></div>
-        <div class="card reveal"><h3>Web and data</h3><ul><li>JavaScript, TypeScript</li><li>React, Next.js, Express</li><li>PHP, Laravel</li><li>MySQL, PostgreSQL, MongoDB</li><li>PySpark, pandas</li></ul></div>
+        <div class="card reveal"><h3>Web and data</h3><ul><li>TypeScript, React, Vite</li><li>Canvas, WebGL, Three.js, Web Audio</li><li>Next.js, Express, PHP, Laravel</li><li>MySQL, PostgreSQL, MongoDB</li><li>PySpark, pandas</li></ul></div>
       </div>
     </div>
   </section>

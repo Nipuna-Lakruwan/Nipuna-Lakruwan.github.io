@@ -251,6 +251,7 @@
     work: "These are the good ones. The C++ calculators are in witness protection.",
     "lanka-rag": "Singlish search tops out at 0.31. Even I could do better. Probably.",
     mwf: "Hey, that's me! Nine moods and counting. Mostly grumpy.",
+    oss: "He found a bug in his own benchmark, then fixed it in other people's libraries. Bold.",
     numbers: "Every number here is true. The tea one is an underestimate.",
     path: "From console calculators to retrieval benchmarks. Character development!",
     skills: "No 99% skill bars here. Honest numbers only.",
@@ -375,9 +376,13 @@
       ["mac-with-feelings", "https://github.com/Nipuna-Lakruwan/mac-with-feelings", "your Mac, but emotional"],
       ["AndroidMirror-macOS", "https://github.com/Nipuna-Lakruwan/AndroidMirror-macOS", "phone on your Mac"],
       ["PulseEQ", "https://github.com/Nipuna-Lakruwan/PulseEQ", "menu-bar equalizer"],
+      ["lanka-news-lens", "https://nipuna-lakruwan.github.io/lanka-news-lens/", "one story, three languages"],
+      ["lanka-flood-forecast", "https://nipuna-lakruwan.github.io/lanka-flood-forecast/", "river levels, 24 h ahead"],
+      ["visual-qr-studio", "https://nipuna-lakruwan.github.io/visual-qr-studio/", "QR codes that are also art"],
+      ["haystack#13781", "https://github.com/deepset-ai/haystack/pull/13781", "merged: Sinhala-safe BM25"],
     ].map(([n, u, d]) => `<a href="${u}">${n}</a>  ${d}`).join("\n")),
     ls: () => COMMANDS.projects(),
-    skills: () => print("python  langchain  ollama  rag  swift  swiftui  docker  github-actions  redis  react\n(no percentages were harmed in the making of this list)"),
+    skills: () => print("python  pytorch  langchain  ollama  rag  lightgbm  typescript  webgl  swift  swiftui  docker  github-actions\n(no percentages were harmed in the making of this list)"),
     contact: () => print(`<a href="mailto:${EMAIL}">${EMAIL}</a>\n<a href="https://www.linkedin.com/in/nipuna-lakruwan-6b740627a">linkedin.com/in/nipuna-lakruwan</a>`),
     email: () => COMMANDS.contact(),
     hire: () => print("Permission denied. Try <b>sudo hire nipuna</b>. (It's a joke. Please hire.)", "err"),
@@ -473,9 +478,11 @@
   // ---------- Live numbers: GitHub stars, PyPI version ----------
   (async () => {
     try {
-      const res = await fetch("https://api.github.com/users/Nipuna-Lakruwan/repos?per_page=100&type=owner");
-      if (!res.ok) return;
-      const stars = Object.fromEntries((await res.json()).map((r) => [r.name, r.stargazers_count]));
+      // Two pages: there are more than 100 public repos, and page 1 alone missed the later ones.
+      const pages = await Promise.all([1, 2].map((p) =>
+        fetch(`https://api.github.com/users/Nipuna-Lakruwan/repos?per_page=100&type=owner&page=${p}`)
+          .then((r) => (r.ok ? r.json() : []))));
+      const stars = Object.fromEntries(pages.flat().map((r) => [r.name, r.stargazers_count]));
       $$("[data-repo]").forEach((el) => { const n = stars[el.dataset.repo]; if (n > 0) el.textContent = `★ ${n}`; });
       $$("[data-stars-of]").forEach((el) => { const n = stars[el.dataset.starsOf]; if (n) el.textContent = n; });
     } catch (e) {}

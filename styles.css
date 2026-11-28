@@ -228,13 +228,14 @@ h3 { font-size: 22px; letter-spacing: -.01em; line-height: 1.25; margin: 0 0 8px
 @media (max-width: 620px) { .teach { grid-template-columns: 1fr; gap: 10px; } }
 
 /* Path */
-.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
 .path li { border-top: 3px solid var(--rule); padding-top: 16px; }
 .path li.now { border-top-color: var(--accent); }
 .path .when { font: 600 13px/1 var(--mono); color: var(--ink-3); }
 .path li.now .when { color: var(--accent); }
 .path h3 { font-size: 18px; margin: 10px 0 6px; }
 .path p { margin: 0; font-size: 15px; color: var(--ink-2); }
+@media (max-width: 1060px) { .path { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 860px) { .path { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .path { grid-template-columns: 1fr; } }
 
@@ -354,3 +355,10 @@ footer p { margin: 4px 0; }
 .face[data-mood="overheated"] [data-m~="overheated"],
 .face[data-mood="dizzy"] [data-m~="dizzy"],
 .face[data-mood="party"] [data-m~="party"] { display: inline; }
+
+/* Open-source PR status (added 2026-11-29) */
+.status { display: inline-block; font: 600 12.5px/1 var(--mono); padding: 6px 9px; border-radius: 999px; margin: 0 0 12px !important; width: fit-content; }
+.status.merged { background: color-mix(in srgb, #2da44e 16%, transparent); color: #1a7f37; }
+.status.review { background: var(--surface-2); color: var(--ink-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .status.merged { color: #3fb950; } }
+:root[data-theme="dark"] .status.merged { color: #3fb950; }
